@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTAGAR EFSANESİ</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090914;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+#intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+h1 {
+  font-size: clamp(35px, 9vw, 65px);
+  color: #ff40c6;
+  text-shadow: 0 0 20px #ff40c6;
+}
+button {
+  background: #ffe45c;
+  color: black;
+  border: 0;
+  border-radius: 12px;
+  padding: 16px 45px;
+  font-size: 22px;
+  font-weight: bold;
+}
+#content { display: none; padding: 20px 10px; }
+.feed {
+  height: 65vh;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid #ff40c6;
+  border-radius: 15px;
+}
+#messages {
+  position: absolute;
+  width: 100%;
+  animation: scroll 35s linear infinite;
+}
+.line {
+  font-size: clamp(22px, 5vw, 32px);
+  font-weight: 900;
+  padding: 15px 5px;
+  color: #ffe45c;
+  text-shadow: 0 0 10px #ff40c6;
+}
+.line:nth-child(even) { color: #62efff; }
+@keyframes scroll {
+  from { transform: translateY(100%); }
+  to { transform: translateY(-100%); }
+}
+.teaser {
+  margin-top: 35px;
+  font-size: 27px;
+  font-weight: bold;
+  color: #ff40c6;
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+<h1>DON'T STOP BİTTİ<br>OTAGAR BAŞLADI</h1>
+<button onclick="start()">TAMAM</button>
+</div>
+
+<div id="content">
+<div class="feed">
+<div id="messages"></div>
+</div>
+<div class="teaser">
+ÇOK YAKINDA<br>
+OTAGAR ANISI 1 GELİYOR
+</div>
+</div>
+
+<script>
+const words = [
+"BUYURUN OTAGAR'DA KİMSE KALMASINNN!",
+"GELECEĞİN OTAGAR VURDURUCAN OTAGARDAAA!",
+"OTAGARRR GELİYOR!",
+"BUYURUN BUYURUN OTAGARRR!",
+"OTAGARDA KİMSE KALMASIN!",
+"OTAGAR EFSANESİ BAŞLIYOR!",
+"OTAGAR UNUTULMAZ!",
+"OTAGARRRR OTAGARRRR!"
+];
+
+const messages = document.getElementById("messages");
+
+for(let i=0; i<100; i++) {
+  let item = document.createElement("div");
+  item.className = "line";
+  item.textContent = words[Math.floor(Math.random()*words.length)];
+  messages.appendChild(item);
+}
+
+function start() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("content").style.display = "block";
+}
+</script>
+
+</body>
+</html>
